@@ -8,9 +8,11 @@ class CustomText extends StatelessWidget {
     this.size,
     this.weight,
     this.align,
+    this.fontFamily,
   });
 
   final String text;
+  final String? fontFamily;
   final Color? color;
   final double? size;
   final FontWeight? weight;
@@ -25,7 +27,7 @@ class CustomText extends StatelessWidget {
         color: color,
         fontSize: size ?? 14,
         fontWeight: weight ?? FontWeight.w700,
-        fontFamily: "Urbanist",
+        fontFamily: fontFamily ?? "Urbanist",
       ),
     );
   }
