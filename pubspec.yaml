@@ -37,7 +37,7 @@ flutter:
 
 
   assets:
-    - assets/onboarding/
+    - assets/
 
   fonts:
     - family: Urbanist

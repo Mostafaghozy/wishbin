@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:wishbin/shared/custom_button.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class FirstOnBoardingView extends StatelessWidget {
