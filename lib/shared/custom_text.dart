@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+
+class CustomText extends StatelessWidget {
+  const CustomText({
+    super.key,
+    required this.text,
+    this.color,
+    this.size,
+    this.weight,
+    this.align,
+  });
+
+  final String text;
+  final Color? color;
+  final double? size;
+  final FontWeight? weight;
+  final TextAlign? align;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      textAlign: align,
+      style: TextStyle(
+        color: color,
+        fontSize: size ?? 14,
+        fontWeight: weight ?? FontWeight.w700,
+        fontFamily: "Urbanist",
+      ),
+    );
+  }
+}
