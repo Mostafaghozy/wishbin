@@ -19,43 +19,49 @@ class ResetPasswordView extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.only(top: 100, left: 10, right: 10),
         child: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                backgroundColor: AppColors.primary,
-                radius: 70,
-                child: CustomText(text: "Logo", color: Colors.white, size: 20),
-              ),
-              Gap(20),
-              CustomText(
-                text: "Reset Your Password",
-                weight: FontWeight.bold,
-                size: 24,
-              ),
-              Gap(10),
-              CustomText(
-                text:
-                    "We need to verify you. We will send you a one time \nverification code. ",
-                weight: FontWeight.w400,
-                size: 14,
-                align: TextAlign.center,
-              ),
-              Gap(30),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(text: "Email Address"),
-                  Gap(5),
-                  CustomFormFiled(
-                    hintText: "Enter your email address",
-                    isPassword: false,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  backgroundColor: AppColors.primary,
+                  radius: 70,
+                  child: CustomText(
+                    text: "Logo",
+                    color: Colors.white,
+                    size: 20,
                   ),
-                ],
-              ),
-              Gap(60),
-              CustomButton(onPressed: () {}, label: "Next"),
-            ],
+                ),
+                Gap(20),
+                CustomText(
+                  text: "Reset Your Password",
+                  weight: FontWeight.bold,
+                  size: 24,
+                ),
+                Gap(10),
+                CustomText(
+                  text:
+                      "We need to verify you. We will send you a one time \nverification code. ",
+                  weight: FontWeight.w400,
+                  size: 14,
+                  align: TextAlign.center,
+                ),
+                Gap(30),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(text: "Email Address"),
+                    Gap(5),
+                    CustomFormFiled(
+                      hintText: "Enter your email address",
+                      isPassword: false,
+                    ),
+                  ],
+                ),
+                Gap(60),
+                CustomButton(onPressed: () {}, label: "Next"),
+              ],
+            ),
           ),
         ),
       ),

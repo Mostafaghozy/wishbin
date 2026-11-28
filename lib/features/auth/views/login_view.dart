@@ -15,71 +15,77 @@ class LoginView extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.only(top: 100, left: 10, right: 10),
         child: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                backgroundColor: AppColors.primary,
-                radius: 70,
-                child: CustomText(text: "Logo", color: Colors.white, size: 20),
-              ),
-              Gap(20),
-              CustomText(
-                text: "Welcome to Wishbin",
-                weight: FontWeight.bold,
-                size: 24,
-              ),
-              Gap(10),
-              CustomText(
-                text: "enjoy a shopping experience made just for you.",
-                weight: FontWeight.w400,
-                size: 14,
-              ),
-              Gap(30),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomText(text: "Email Address"),
-                  Gap(5),
-                  CustomFormFiled(
-                    hintText: "Enter your email address",
-                    isPassword: false,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  backgroundColor: AppColors.primary,
+                  radius: 70,
+                  child: CustomText(
+                    text: "Logo",
+                    color: Colors.white,
+                    size: 20,
                   ),
-                  Gap(20),
-                  CustomText(text: "Password"),
-                  Gap(5),
-                  CustomFormFiled(
-                    hintText: "Enter your password",
-                    isPassword: true,
-                  ),
-                  Gap(15),
-                  RememberMeRow(),
-                ],
-              ),
-              Gap(80),
-              CustomButton(onPressed: () {}, label: "Login"),
-              Gap(90),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                ),
+                Gap(20),
+                CustomText(
+                  text: "Welcome to Wishbin",
+                  weight: FontWeight.bold,
+                  size: 24,
+                ),
+                Gap(10),
+                CustomText(
+                  text: "enjoy a shopping experience made just for you.",
+                  weight: FontWeight.w400,
+                  size: 14,
+                ),
+                Gap(30),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(text: "Email Address"),
+                    Gap(5),
+                    CustomFormFiled(
+                      hintText: "Enter your email address",
+                      isPassword: false,
+                    ),
+                    Gap(20),
+                    CustomText(text: "Password"),
+                    Gap(5),
+                    CustomFormFiled(
+                      hintText: "Enter your password",
+                      isPassword: true,
+                    ),
+                    Gap(15),
+                    RememberMeRow(),
+                  ],
+                ),
+                Gap(80),
+                CustomButton(onPressed: () {}, label: "Login"),
+                Gap(90),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
 
-                children: [
-                  CustomText(text: "New to Wishbin?", size: 12),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  children: [
+                    CustomText(text: "New to Wishbin?", size: 12),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      child: CustomText(
+                        text: " Create an account",
+                        color: AppColors.primary,
+                        size: 12,
+                      ),
                     ),
-                    onPressed: () {},
-                    child: CustomText(
-                      text: " Create an account",
-                      color: AppColors.primary,
-                      size: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
