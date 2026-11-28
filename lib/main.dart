@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wishbin/core/themes/app_theme.dart';
 import 'package:wishbin/features/auth/views/login_view.dart';
+import 'package:wishbin/features/auth/views/otp_view.dart';
 import 'package:wishbin/features/auth/views/reset_password_view.dart';
 import 'package:wishbin/features/auth/views/sign_up_view.dart';
 import 'package:wishbin/splash_view.dart';
@@ -19,7 +20,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       themeMode: AppTheme.themeMode,
-      home: const ResetPasswordView(),
+      home: const OtpView(),
     );
   }
 }
