@@ -6,6 +6,7 @@ import 'package:wishbin/features/auth/views/login_view.dart';
 import 'package:wishbin/features/auth/views/otp_view.dart';
 import 'package:wishbin/features/auth/views/reset_password_view.dart';
 import 'package:wishbin/features/auth/views/sign_up_view.dart';
+import 'package:wishbin/root.dart';
 import 'package:wishbin/splash_view.dart';
 
 void main() {
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       themeMode: AppTheme.themeMode,
-      home: const SplashView(),
+      home: const Root(),
     );
   }
 }

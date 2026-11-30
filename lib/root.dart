@@ -1,127 +1,172 @@
-// import 'package:e_com/core/constants/app_colors.dart';
-// import 'package:e_com/features/home/views/home_view.dart';
-// import 'package:flutter/cupertino.dart';
-// import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:wishbin/core/constants/app_colors.dart';
+import 'package:wishbin/features/friends/views/friends_view.dart';
+import 'package:wishbin/features/home/views/home_view.dart';
+import 'package:wishbin/features/profile/views/profile_view.dart';
+import 'package:wishbin/features/wishlist/views/wishlist_view.dart';
 
+class Root extends StatefulWidget {
+  const Root({super.key});
 
-// class Root extends StatefulWidget {
-//   const Root({super.key});
+  @override
+  State<Root> createState() => _RootState();
+}
 
-//   @override
-//   State<Root> createState() => _RootState();
-// }
+class _RootState extends State<Root> {
+  late PageController controller;
+  late List<Widget> screens;
+  int currentScreen = 0;
+  @override
+  void initState() {
+    controller = PageController(initialPage: currentScreen);
+    screens = [HomeView(), FriendsView(), WishlistView(), ProfileView()];
+    super.initState();
+  }
 
-// final GlobalKey<SearchViewState> searchKey = GlobalKey<SearchViewState>();
+  void showAddBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.primary,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+      ),
+      builder: (context) {
+        return const SizedBox(
+          height: 600,
+          child: Center(
+            child: Text(
+              'Add New Item',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
+          ),
+        );
+      },
+    );
+  }
 
-// class _RootState extends State<Root> {
-//   late PageController controller;
-//   late List<Widget> screens;
-//   int currentScreen = 0;
-//   @override
-//   void initState() {
-//     controller = PageController(initialPage: currentScreen);
-//     screens = [
-//       HomeView(),
-//       SearchView(key: searchKey),
-//       FavoriteView(),
-//       ProfileView(),
-//     ];
-//     super.initState();
-//   }
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: PageView(
-//         controller: controller,
-//         physics: NeverScrollableScrollPhysics(),
-//         children: screens,
-//       ),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: PageView(
+        controller: controller,
+        physics: NeverScrollableScrollPhysics(),
+        children: screens,
+      ),
 
-//       bottomNavigationBar: Container(
-//         decoration: BoxDecoration(color: AppColors.primary),
-//         child: BottomNavigationBar(
-//           elevation: 0,
-//           backgroundColor: Colors.transparent,
-//           type: BottomNavigationBarType.fixed,
-//           selectedIconTheme: IconThemeData(size: 25, color: AppColors.primary),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(color: Colors.white),
+        child: BottomNavigationBar(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          type: BottomNavigationBarType.fixed,
+          selectedIconTheme: IconThemeData(size: 30, color: Colors.black),
 
-//           unselectedIconTheme: const IconThemeData(
-//             size: 30,
-//             color: Colors.white70,
-//           ),
-//           selectedItemColor: Colors.white,
-//           unselectedItemColor: Colors.white70,
-//           selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w700),
-//           unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w400),
-//           currentIndex: currentScreen,
-//           onTap: (index) {
-//             if (index == 1) {
-//               searchKey.currentState?.showSearchHome();
-//             }
+          unselectedIconTheme: const IconThemeData(
+            size: 30,
+            color: Colors.white,
+          ),
+          selectedItemColor: Colors.black87,
+          unselectedItemColor: Colors.black87,
+          selectedLabelStyle: const TextStyle(
+            fontWeight: FontWeight.w400,
+            fontSize: 12,
+          ),
+          unselectedLabelStyle: TextStyle(
+            fontWeight: FontWeight.w400,
+            fontSize: 12,
+          ),
+          currentIndex: currentScreen >= 2 ? currentScreen + 1 : currentScreen,
 
-//             setState(() {
-//               currentScreen = index;
-//             });
+          onTap: (index) {
+            // Center Add Button
+            if (index == 2) {
+              showAddBottomSheet();
+              return;
+            }
 
-//             controller.jumpToPage(index);
-//           },
+            // Update Selected Screen
+            setState(() {
+              currentScreen = index > 2 ? index - 1 : index;
+            });
 
-//           items: [
-//             BottomNavigationBarItem(
-//               icon: Icon(Icons.home, color: Colors.grey.shade400),
-//               activeIcon: Container(
-//                 padding: const EdgeInsets.all(3),
-//                 decoration: const BoxDecoration(
-//                   color: Colors.white,
-//                   shape: BoxShape.circle,
-//                 ),
-//                 child: Icon(Icons.home, color: AppColors.primary),
-//               ),
-//               label: "Home",
-//             ),
-//             BottomNavigationBarItem(
-//               icon: Icon(Icons.search, color: Colors.grey.shade400),
-//               activeIcon: Container(
-//                 padding: const EdgeInsets.all(3),
-//                 decoration: const BoxDecoration(
-//                   color: Colors.white,
-//                   shape: BoxShape.circle,
-//                 ),
-//                 child: Icon(CupertinoIcons.search, color: AppColors.primary),
-//               ),
-//               label: "Search",
-//             ),
-//             BottomNavigationBarItem(
-//               icon: Icon(
-//                 Icons.favorite_border_outlined,
-//                 color: Colors.grey.shade400,
-//               ),
-//               activeIcon: Container(
-//                 padding: const EdgeInsets.all(3),
-//                 decoration: const BoxDecoration(
-//                   color: Colors.white,
-//                   shape: BoxShape.circle,
-//                 ),
-//                 child: Icon(Icons.favorite, color: AppColors.primary),
-//               ),
-//               label: "Favorite",
-//             ),
-//             BottomNavigationBarItem(
-//               icon: Icon(CupertinoIcons.person, color: Colors.grey.shade400),
-//               activeIcon: Container(
-//                 padding: const EdgeInsets.all(3),
-//                 decoration: const BoxDecoration(
-//                   color: Colors.white,
-//                   shape: BoxShape.circle,
-//                 ),
-//                 child: Icon(Icons.person, color: AppColors.primary),
-//               ),
-//               label: "Profile",
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
+            controller.jumpToPage(currentScreen);
+          },
+
+          items: [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined, color: Colors.black87),
+              activeIcon: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: AppColors.rootIcon,
+                  shape: BoxShape.circle,
+                  border: Border.all(width: 1, color: AppColors.rootIcon),
+                ),
+                child: Icon(Icons.home_outlined, color: Colors.black),
+              ),
+              label: "Home",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.people_outline, color: Colors.black87),
+              activeIcon: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: AppColors.rootIcon,
+                  shape: BoxShape.circle,
+                  border: Border.all(width: 1, color: AppColors.rootIcon),
+                ),
+                child: Icon(Icons.people_outline, color: Colors.black),
+              ),
+              label: "Friends",
+            ),
+            BottomNavigationBarItem(
+              icon: Container(
+                width: 55,
+                height: 55,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.add, color: Colors.white, size: 30),
+              ),
+              label: '',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.favorite_border, color: Colors.black87),
+              activeIcon: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: AppColors.rootIcon,
+                  shape: BoxShape.circle,
+                  border: Border.all(width: 1, color: AppColors.rootIcon),
+                ),
+                child: Icon(Icons.favorite_border, color: Colors.black),
+              ),
+              label: "Wishlist",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.person, color: Colors.black87),
+              activeIcon: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: AppColors.rootIcon,
+                  shape: BoxShape.circle,
+                  border: Border.all(width: 1, color: AppColors.rootIcon),
+                ),
+                child: Icon(CupertinoIcons.person, color: Colors.black),
+              ),
+              label: "Profile",
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

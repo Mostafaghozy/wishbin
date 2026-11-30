@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   static const Color primary = Color(0xff717950);
   static const Color primaryDark = Color(0xff21C96F);
+  static const Color rootIcon = Color.fromARGB(255, 211, 227, 152);
 
   static const Color lightBackground = Color(0xffffffff);
   static const Color lightCard = Color(0xfff8faf8);
