@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
+import 'package:wishbin/features/auth/views/login_view.dart';
 import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
 import 'package:wishbin/shared/custom_app_bar.dart';
 import 'package:wishbin/shared/custom_button.dart';
@@ -18,102 +19,91 @@ class SignUpView extends StatelessWidget {
       ),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.only(top: 50, right: 10, left: 10),
+          padding: const EdgeInsets.symmetric(horizontal: (10)),
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CustomText(
-                  text: "Start with Wishbin",
-                  weight: FontWeight.bold,
-                  size: 24,
-                ),
-                Gap(10),
-                CustomText(
-                  text: "Discover products, that match your need",
-                  weight: FontWeight.w400,
-                  size: 14,
-                ),
-                Gap(30),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomText(text: "First Name"),
-                        Gap(5),
-                        CustomFormFiled(
-                          hintText: "First name",
-                          isPassword: false,
-                          width: 170,
-                        ),
-                      ],
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomText(text: "Last name"),
-                        Gap(5),
-                        CustomFormFiled(
-                          hintText: "Last name",
-                          isPassword: false,
-                          width: 170,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                Gap(30),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(text: "Email Address"),
-                    Gap(5),
-                    CustomFormFiled(
-                      hintText: "Enter your email address",
-                      isPassword: false,
-                    ),
-                    Gap(20),
-                    CustomText(text: "Password"),
-                    Gap(5),
-                    CustomFormFiled(
-                      hintText: "Enter your password",
-                      isPassword: true,
-                    ),
-                    Gap(20),
-                    CustomText(text: "Confirm password"),
-                    Gap(5),
-                    CustomFormFiled(
-                      hintText: "Confirm your password",
-                      isPassword: true,
-                    ),
-                  ],
-                ),
-                Gap(60),
-                CustomButton(onPressed: () {}, label: "Signup"),
-                Gap(60),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+            child: GestureDetector(
+              onTap: () => FocusScope.of(context).unfocus(),
+              behavior: HitTestBehavior.translucent,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  CustomText(
+                    text: "Start with Wishbin",
+                    weight: FontWeight.bold,
+                    size: 24,
+                  ),
+                  Gap(10),
+                  CustomText(
+                    text: "Discover products, that match your need",
+                    weight: FontWeight.w400,
+                    size: 14,
+                  ),
+                  Gap(30),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(text: "Username"),
+                      Gap(5),
+                      CustomFormFiled(
+                        hintText: "Enter Username",
+                        isPassword: false,
+                      ),
+                      Gap(30),
+                      CustomText(text: "Email Address"),
+                      Gap(5),
+                      CustomFormFiled(
+                        hintText: "Enter your email address",
+                        isPassword: false,
+                      ),
+                      Gap(20),
+                      CustomText(text: "Password"),
+                      Gap(5),
+                      CustomFormFiled(
+                        hintText: "Enter your password",
+                        isPassword: true,
+                      ),
+                      Gap(20),
+                      CustomText(text: "Confirm password"),
+                      Gap(5),
+                      CustomFormFiled(
+                        hintText: "Confirm your password",
+                        isPassword: true,
+                      ),
+                    ],
+                  ),
 
-                  children: [
-                    CustomText(text: "You have Account?", size: 12),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  Gap(60),
+                  CustomButton(onPressed: () {}, label: "Signup"),
+                  Gap(60),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+
+                    children: [
+                      CustomText(text: "You have Account?", size: 12),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginView(),
+                            ),
+                          );
+                        },
+                        child: CustomText(
+                          text: " Sign in",
+                          color: AppColors.primary,
+                          size: 12,
+                        ),
                       ),
-                      onPressed: () {},
-                      child: CustomText(
-                        text: " Sign in",
-                        color: AppColors.primary,
-                        size: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

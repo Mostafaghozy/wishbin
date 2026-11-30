@@ -56,6 +56,10 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
         ),
         obscureText: _isObscure,
         decoration: InputDecoration(
+          border: InputBorder.none,
+
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
           hintText: widget.hintText,
           hintStyle: const TextStyle(
             fontSize: 14,
@@ -73,7 +77,10 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: Colors.grey.shade400, width: 0.5),
           ),
-
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade400, width: 0.5),
+          ),
           suffixIconColor: AppColors.primary,
 
           suffixIcon: widget.isPassword

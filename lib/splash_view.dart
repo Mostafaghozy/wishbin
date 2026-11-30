@@ -64,7 +64,7 @@ class _SplashViewState extends State<SplashView>
 
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => OnboardingScreen()),
         );

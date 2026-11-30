@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       themeMode: AppTheme.themeMode,
-      home: const DoneView(),
+      home: const SplashView(),
     );
   }
 }

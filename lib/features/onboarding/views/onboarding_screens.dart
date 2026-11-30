@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:wishbin/features/auth/views/login_view.dart';
 import 'package:wishbin/features/onboarding/views/first_on_boarding_view.dart';
 import 'package:wishbin/features/onboarding/views/second_on_boarding_view.dart';
 import 'package:wishbin/features/onboarding/views/third_on_boarding_view.dart';
@@ -32,7 +33,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      // Navigate to Home Screen
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginView()),
+      );
     }
   }
 
