@@ -9,12 +9,14 @@ class CustomFormFiled extends StatefulWidget {
     required this.isPassword,
     this.controller,
     this.onChanged,
+    this.width,
   });
 
   final String hintText;
   final bool isPassword;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
+  final double? width;
 
   @override
   State<CustomFormFiled> createState() => _CustomFormFiledState();
@@ -38,7 +40,8 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 42,
+      height: 48,
+      width: widget.width ?? double.infinity,
       child: TextFormField(
         controller: widget.controller,
         onChanged: widget.onChanged,
@@ -49,15 +52,19 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
           fontSize: 14,
           fontWeight: FontWeight.w600,
           color: Colors.black,
-          fontFamily: "Mulish",
+          fontFamily: "Urbanist",
         ),
         obscureText: _isObscure,
         decoration: InputDecoration(
+          border: InputBorder.none,
+
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
           hintText: widget.hintText,
           hintStyle: const TextStyle(
             fontSize: 14,
-            color: Color(0xFFB5B9C5),
-            fontFamily: "Mulish",
+            fontFamily: "Urbanist",
+            fontWeight: FontWeight.w400,
           ),
           filled: true,
           fillColor: Colors.white,
@@ -70,7 +77,6 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: Colors.grey.shade400, width: 0.5),
           ),
-
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: Colors.grey.shade400, width: 0.5),
