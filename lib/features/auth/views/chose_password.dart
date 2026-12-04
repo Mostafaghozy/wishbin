@@ -19,55 +19,64 @@ class ChosePassword extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.only(left: 10, right: 10),
         child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  backgroundColor: AppColors.primary,
-                  radius: 70,
-                  child: CustomText(
-                    text: "Logo",
-                    color: Colors.white,
-                    size: 20,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints:
+                      BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: AppColors.primary,
+                        radius: 70,
+                        child: CustomText(
+                          text: "Logo",
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                      Gap(20),
+                      CustomText(
+                        text: "Chose Your Password",
+                        weight: FontWeight.bold,
+                        size: 24,
+                      ),
+                      Gap(10),
+                      CustomText(
+                        text:
+                            "For the security & safety please choose a password",
+                        weight: FontWeight.w400,
+                        size: 14,
+                        align: TextAlign.center,
+                      ),
+                      Gap(30),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(text: "Password"),
+                          Gap(5),
+                          CustomFormFiled(
+                            hintText: "Enter your password",
+                            isPassword: true,
+                          ),
+                          Gap(20),
+                          CustomText(text: "Confirm password"),
+                          Gap(5),
+                          CustomFormFiled(
+                            hintText: "Confirm your password",
+                            isPassword: true,
+                          ),
+                        ],
+                      ),
+                      Gap(60),
+                      CustomButton(onPressed: () {}, label: "Next"),
+                    ],
                   ),
                 ),
-                Gap(20),
-                CustomText(
-                  text: "Chose Your Password",
-                  weight: FontWeight.bold,
-                  size: 24,
-                ),
-                Gap(10),
-                CustomText(
-                  text: "For the security & safety please choose a password",
-                  weight: FontWeight.w400,
-                  size: 14,
-                  align: TextAlign.center,
-                ),
-                Gap(30),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(text: "Password"),
-                    Gap(5),
-                    CustomFormFiled(
-                      hintText: "Enter your password",
-                      isPassword: true,
-                    ),
-                    Gap(20),
-                    CustomText(text: "Confirm password"),
-                    Gap(5),
-                    CustomFormFiled(
-                      hintText: "Confirm your password",
-                      isPassword: true,
-                    ),
-                  ],
-                ),
-                Gap(60),
-                CustomButton(onPressed: () {}, label: "Next"),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),
