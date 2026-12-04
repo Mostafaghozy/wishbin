@@ -10,6 +10,12 @@ class CustomFormFiled extends StatefulWidget {
     this.controller,
     this.onChanged,
     this.width,
+    this.readOnly = false,
+    this.keyboardType,
+    this.textInputAction,
+    this.fillColor = Colors.white,
+    this.textColor = Colors.black,
+    this.suffixIcon,
   });
 
   final String hintText;
@@ -17,6 +23,12 @@ class CustomFormFiled extends StatefulWidget {
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
   final double? width;
+  final bool readOnly;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final Color fillColor;
+  final Color textColor;
+  final Widget? suffixIcon;
 
   @override
   State<CustomFormFiled> createState() => _CustomFormFiledState();
@@ -45,13 +57,16 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
       child: TextFormField(
         controller: widget.controller,
         onChanged: widget.onChanged,
+        readOnly: widget.readOnly,
+        keyboardType: widget.keyboardType,
+        textInputAction: widget.textInputAction,
         cursorHeight: 18,
         cursorWidth: 1,
         cursorColor: Colors.black,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w600,
-          color: Colors.black,
+          color: widget.textColor,
           fontFamily: "Urbanist",
         ),
         obscureText: _isObscure,
@@ -67,7 +82,7 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
             fontWeight: FontWeight.w400,
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: widget.fillColor,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 10,
             vertical: 0,
@@ -93,7 +108,7 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
                         : CupertinoIcons.eye_solid,
                   ),
                 )
-              : null,
+              : widget.suffixIcon,
         ),
       ),
     );

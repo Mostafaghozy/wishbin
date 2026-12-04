@@ -23,57 +23,65 @@ class OtpView extends StatelessWidget {
           child: GestureDetector(
             onTap: () => FocusScope.of(context).unfocus(),
             behavior: HitTestBehavior.translucent,
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  CircleAvatar(
-                    backgroundColor: AppColors.primary,
-                    radius: 70,
-                    child: CustomText(
-                      text: "Logo",
-                      color: Colors.white,
-                      size: 20,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints:
+                        BoxConstraints(minHeight: constraints.maxHeight),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        CircleAvatar(
+                          backgroundColor: AppColors.primary,
+                          radius: 70,
+                          child: CustomText(
+                            text: "Logo",
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                        Gap(20),
+                        CustomText(
+                          text: "Enter Verification Code",
+                          weight: FontWeight.bold,
+                          size: 24,
+                        ),
+                        Gap(10),
+                        CustomText(
+                          text: "We have sent Code to",
+                          weight: FontWeight.w400,
+                          size: 14,
+                        ),
+                        Gap(10),
+                        CustomText(
+                          text: "Abdosfwt66@gmail.com",
+                          weight: FontWeight.w600,
+                          size: 14,
+                        ),
+                        Gap(30),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomText(text: "Enter the 6-digit code"),
+                            Gap(5),
+                            OtpWidget(
+                              length: 6,
+                              onCompleted: (otp) {
+                                print("OTP Code: $otp");
+                              },
+                            ),
+                            Gap(15),
+                            ResendOtpWidget(),
+                          ],
+                        ),
+                        Gap(60),
+                        CustomButton(onPressed: () {}, label: "Next"),
+                      ],
                     ),
                   ),
-                  Gap(20),
-                  CustomText(
-                    text: "Enter Verification Code",
-                    weight: FontWeight.bold,
-                    size: 24,
-                  ),
-                  Gap(10),
-                  CustomText(
-                    text: "We have sent Code to",
-                    weight: FontWeight.w400,
-                    size: 14,
-                  ),
-                  Gap(10),
-                  CustomText(
-                    text: "Abdosfwt66@gmail.com",
-                    weight: FontWeight.w600,
-                    size: 14,
-                  ),
-                  Gap(30),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomText(text: "Enter the 6-digit code"),
-                      Gap(5),
-                      OtpWidget(
-                        length: 6,
-                        onCompleted: (otp) {
-                          print("OTP Code: $otp");
-                        },
-                      ),
-                      Gap(15),
-                      ResendOtpWidget(),
-                    ],
-                  ),
-                  Gap(60),
-                  CustomButton(onPressed: () {}, label: "Next"),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
-import 'package:wishbin/features/onboarding/views/first_on_boarding_view.dart';
 import 'package:wishbin/features/onboarding/views/onboarding_screens.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
