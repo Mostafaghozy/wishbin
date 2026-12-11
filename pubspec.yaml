@@ -38,6 +38,8 @@ flutter:
 
   assets:
     - assets/
+    - assets/home/
+
 
   fonts:
     - family: Urbanist
