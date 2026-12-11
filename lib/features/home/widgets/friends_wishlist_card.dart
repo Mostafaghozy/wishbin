@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:wishbin/core/models/friends_wishlist_model.dart';
+import 'package:wishbin/features/home/data/models/friends_wishlist_model.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class FriendsWishlistCard extends StatelessWidget {

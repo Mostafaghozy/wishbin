@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
-import 'package:wishbin/core/models/friend_model.dart';
+import 'package:wishbin/features/home/data/models/friend_model.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class FriendItem extends StatelessWidget {

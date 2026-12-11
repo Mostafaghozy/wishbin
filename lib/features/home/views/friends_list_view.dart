@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:wishbin/core/models/friend_model.dart';
+import 'package:wishbin/features/home/data/models/friend_model.dart';
 import 'package:wishbin/features/home/widgets/friend_item.dart';
 
 class FriendsListView extends StatelessWidget {

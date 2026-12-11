@@ -3,10 +3,10 @@ import 'package:gap/gap.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
-class AddWishlistCard extends StatelessWidget {
+class AddWishlistHomeCard extends StatelessWidget {
   final VoidCallback? onTap;
 
-  const AddWishlistCard({super.key, this.onTap});
+  const AddWishlistHomeCard({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:wishbin/core/models/wishlist_model.dart';
+import 'package:wishbin/features/home/data/models/wishlist_home_model.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
-class WishlistCard extends StatelessWidget {
-  final WishlistModel wishlist;
+class WishlistHomeCard extends StatelessWidget {
+  final WishlistHomeModel wishlist;
   final VoidCallback? onTap;
 
-  const WishlistCard({super.key, required this.wishlist, this.onTap});
+  const WishlistHomeCard({super.key, required this.wishlist, this.onTap});
 
   @override
   Widget build(BuildContext context) {

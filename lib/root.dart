@@ -19,9 +19,21 @@ class _RootState extends State<Root> {
   int currentScreen = 0;
   @override
   void initState() {
-    controller = PageController(initialPage: currentScreen);
-    screens = [HomeView(), FriendsView(), WishlistView(), ProfileView()];
     super.initState();
+    controller = PageController(initialPage: currentScreen);
+    screens = [
+      HomeView(onViewAllTap: showWishlist),
+      FriendsView(),
+      WishlistView(),
+      ProfileView(),
+    ];
+  }
+
+  void showWishlist() {
+    setState(() {
+      currentScreen = 2;
+    });
+    controller.jumpToPage(currentScreen);
   }
 
   void showAddBottomSheet() {

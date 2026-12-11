@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wishbin/core/models/friends_wishlist_model.dart';
+import 'package:wishbin/features/home/data/models/friends_wishlist_model.dart';
 import 'package:wishbin/features/home/widgets/friends_wishlist_card.dart';
 
 class FriendsWishlistListView extends StatelessWidget {

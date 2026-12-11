@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:wishbin/features/home/widgets/add_wishlist_card.dart';
-import 'package:wishbin/features/home/widgets/wishlist_card.dart';
-import 'package:wishbin/core/models/wishlist_model.dart';
+import 'package:wishbin/features/home/data/models/wishlist_home_model.dart';
+import 'package:wishbin/features/home/widgets/add_wishlist_home_card.dart';
+import 'package:wishbin/features/home/widgets/wishlist_home_card.dart';
 
-class WishlistListView extends StatelessWidget {
-  const WishlistListView({super.key});
+class WishlistListHomeView extends StatelessWidget {
+  const WishlistListHomeView({super.key});
 
-  static const List<WishlistModel> wishlists = [
-    WishlistModel(title: 'Birthdays', image: 'assets/home/birthday.jpg'),
-    WishlistModel(title: 'Weddings', image: 'assets/home/wedding.jpg'),
-    WishlistModel(title: 'Birthdays', image: 'assets/home/birthday.jpg'),
+  static const List<WishlistHomeModel> wishlists = [
+    WishlistHomeModel(title: 'Birthdays', image: 'assets/home/birthday.jpg'),
+    WishlistHomeModel(title: 'Weddings', image: 'assets/home/wedding.jpg'),
+    WishlistHomeModel(title: 'Birthdays', image: 'assets/home/birthday.jpg'),
   ];
 
   @override
@@ -25,7 +25,7 @@ class WishlistListView extends StatelessWidget {
         separatorBuilder: (context, index) => const Gap(20),
         itemBuilder: (context, index) {
           if (index == 0) {
-            return AddWishlistCard(
+            return AddWishlistHomeCard(
               onTap: () {
                 // Navigate to Add Wishlist Screen
               },
@@ -34,7 +34,7 @@ class WishlistListView extends StatelessWidget {
 
           final wishlist = wishlists[index - 1];
 
-          return WishlistCard(
+          return WishlistHomeCard(
             wishlist: wishlist,
             onTap: () {
               // Navigate to Wishlist Details

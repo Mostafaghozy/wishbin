@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/features/home/views/friends_list_view.dart';
 import 'package:wishbin/features/home/views/friends_wishlist_list_view.dart';
-import 'package:wishbin/features/home/views/wishlist_list_view.dart';
+import 'package:wishbin/features/home/views/wishlist_list_home_view.dart';
 import 'package:wishbin/features/home/widgets/app_bar_home.dart';
 import 'package:wishbin/features/home/widgets/banner_widget.dart';
 import 'package:wishbin/features/home/widgets/friends_header.dart';
@@ -11,7 +11,9 @@ import 'package:wishbin/features/home/widgets/wishlist_header.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+  final VoidCallback? onViewAllTap;
+
+  const HomeView({super.key, this.onViewAllTap});
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +34,10 @@ class HomeView extends StatelessWidget {
                   ),
                   Gap(20),
                   WishlistHeader(
-                    onViewAllTap: () {
-                      // Navigate to All Wishlists Screen
-                    },
+                    onViewAllTap: onViewAllTap,
                   ),
                   Gap(16),
-                  const WishlistListView(),
+                  const WishlistListHomeView(),
                   Gap(20),
                   FriendsHeader(
                     onViewAllTap: () {
