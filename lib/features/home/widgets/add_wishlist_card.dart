@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
@@ -12,7 +13,7 @@ class AddWishlistCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 100,
+        width: 120,
         height: 120,
         decoration: BoxDecoration(
           color: const Color(0xffEEF9C7),
@@ -21,14 +22,15 @@ class AddWishlistCard extends StatelessWidget {
         ),
         child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
+
           children: [
-            Icon(Icons.add, size: 40, color: Color(0xff858C5D)),
-            SizedBox(height: 22),
+            Icon(Icons.add, size: 50, color: AppColors.primary),
+            Gap(10),
             CustomText(
               text: 'Add Wishlist',
               size: 12,
-              color: Color(0xff858C5D),
-              weight: FontWeight.w500,
+              color: AppColors.primary,
+              weight: FontWeight.w600,
             ),
           ],
         ),

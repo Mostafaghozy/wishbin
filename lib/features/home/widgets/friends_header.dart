@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+import 'package:wishbin/shared/custom_text.dart';
+
+class FriendsHeader extends StatelessWidget {
+  final VoidCallback? onViewAllTap;
+
+  const FriendsHeader({super.key, this.onViewAllTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const CustomText(text: 'Friends', size: 16),
+
+          GestureDetector(
+            onTap: onViewAllTap,
+            child: CustomText(
+              text: 'View all',
+              size: 12,
+              weight: FontWeight.w600,
+              color: Colors.grey.shade800,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

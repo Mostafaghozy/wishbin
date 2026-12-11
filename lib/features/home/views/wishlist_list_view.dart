@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/features/home/widgets/add_wishlist_card.dart';
 import 'package:wishbin/features/home/widgets/wishlist_card.dart';
-import 'package:wishbin/features/home/widgets/wishlist_model.dart';
+import 'package:wishbin/core/models/wishlist_model.dart';
 
 class WishlistListView extends StatelessWidget {
   const WishlistListView({super.key});

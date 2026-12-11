@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wishbin/features/home/widgets/wishlist_model.dart';
+import 'package:wishbin/core/models/wishlist_model.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class WishlistCard extends StatelessWidget {
@@ -13,7 +13,7 @@ class WishlistCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 100,
+        width: 120,
         height: 120,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
