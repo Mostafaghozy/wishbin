@@ -69,26 +69,26 @@ class _WishlistPrivacyCardState extends State<WishlistPrivacyCard> {
                   ),
                 ),
 
-                // PopupMenuButton<String>(
-                //   icon: const Icon(Icons.keyboard_arrow_down, size: 22),
-                //   onSelected: (value) {
-                //     setState(() {
-                //       selectedPrivacy = value;
-                //     });
+                PopupMenuButton<String>(
+                  icon: const Icon(Icons.keyboard_arrow_down, size: 22),
+                  onSelected: (value) {
+                    setState(() {
+                      selectedPrivacy = value;
+                    });
 
-                //     widget.onChanged?.call(value);
-                //   },
-                //   itemBuilder: (context) => const [
-                //     PopupMenuItem(
-                //       value: 'Anyone with the link can see and shop',
-                //       child: Text('Public'),
-                //     ),
-                //     PopupMenuItem(
-                //       value: 'Friends only',
-                //       child: Text('Friends only'),
-                //     ),
-                //   ],
-                // ),
+                    widget.onChanged?.call(value);
+                  },
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: 'Anyone with the link can see and shop',
+                      child: Text('Public'),
+                    ),
+                    PopupMenuItem(
+                      value: 'Friends only',
+                      child: Text('Friends only'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

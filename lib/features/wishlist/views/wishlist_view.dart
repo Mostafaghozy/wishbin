@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:wishbin/features/wishlist/views/add_wishlist_view.dart';
 import 'package:wishbin/features/wishlist/widgets/wishlist_list_view.dart';
 import '../widgets/wishlist_header.dart';
 
@@ -17,12 +18,12 @@ class WishlistView extends StatelessWidget {
               WishlistHeader(
                 wishlistCount: 5,
                 onAddTap: () {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (_) => const AddWishlistView(),
-                  //   ),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const AddWishlistView(),
+                    ),
+                  );
                 },
               ),
 

@@ -11,8 +11,13 @@ import 'package:wishbin/features/home/widgets/wishlist_header.dart';
 
 class HomeView extends StatelessWidget {
   final VoidCallback? onViewAllTap;
+  final VoidCallback? onAddWishlistTap;
 
-  const HomeView({super.key, this.onViewAllTap});
+  const HomeView({
+    super.key,
+    this.onViewAllTap,
+    this.onAddWishlistTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +39,7 @@ class HomeView extends StatelessWidget {
                   Gap(20),
                   WishlistHeader(onViewAllTap: onViewAllTap),
                   Gap(16),
-                  const WishlistListHomeView(),
+                  WishlistListHomeView(onAddTap: onAddWishlistTap),
                   Gap(20),
                   FriendsHeader(
                     onViewAllTap: () {

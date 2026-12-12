@@ -5,7 +5,9 @@ import 'package:wishbin/features/home/widgets/add_wishlist_home_card.dart';
 import 'package:wishbin/features/home/widgets/wishlist_home_card.dart';
 
 class WishlistListHomeView extends StatelessWidget {
-  const WishlistListHomeView({super.key});
+  final VoidCallback? onAddTap;
+
+  const WishlistListHomeView({super.key, this.onAddTap});
 
   static const List<WishlistHomeModel> wishlists = [
     WishlistHomeModel(title: 'Birthdays', image: 'assets/home/birthday.jpg'),
@@ -26,9 +28,7 @@ class WishlistListHomeView extends StatelessWidget {
         itemBuilder: (context, index) {
           if (index == 0) {
             return AddWishlistHomeCard(
-              onTap: () {
-                // Navigate to Add Wishlist Screen
-              },
+              onTap: onAddTap,
             );
           }
 
