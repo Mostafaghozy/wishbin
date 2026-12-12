@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:wishbin/core/themes/app_theme.dart';
-import 'package:wishbin/shared/custom_text.dart';
 
 class ProfileSubpageScaffold extends StatelessWidget {
   const ProfileSubpageScaffold({super.key, required this.child, this.title});

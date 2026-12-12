@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:wishbin/features/wishlist/views/wishlist_list_view.dart';
+import 'package:wishbin/features/wishlist/widgets/wishlist_list_view.dart';
 import '../widgets/wishlist_header.dart';
 
 class WishlistView extends StatelessWidget {

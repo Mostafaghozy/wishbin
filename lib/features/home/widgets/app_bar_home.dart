@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:wishbin/core/constants/app_colors.dart';
-import 'package:wishbin/core/themes/app_theme.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {

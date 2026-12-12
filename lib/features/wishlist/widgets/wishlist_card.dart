@@ -17,7 +17,7 @@ class WishlistCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: Container(
         height: 100,
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(5),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -69,12 +69,12 @@ class WishlistCard extends StatelessWidget {
 
             // Privacy and Status
             SizedBox(
-              width: 42,
+              width: 50,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Icon(
-                    wishlist.isPublic ? Icons.public : Icons.people_outline,
+                    wishlist.isPublic ? Icons.public : Icons.people_alt,
                     size: 15,
                     color: AppColors.primary,
                   ),
@@ -82,6 +82,7 @@ class WishlistCard extends StatelessWidget {
                   CustomText(
                     text: wishlist.isActive ? 'Active' : 'Inactive',
                     size: 12,
+                    maxLines: 1,
                     color: wishlist.isActive
                         ? const Color(0xff1E7941)
                         : Colors.grey,

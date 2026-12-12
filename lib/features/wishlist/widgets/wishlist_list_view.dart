@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/features/wishlist/data/models/wishlist_model.dart';
+import 'package:wishbin/features/wishlist/views/wishlist_details_view.dart';
 import 'package:wishbin/features/wishlist/widgets/wishlist_card.dart';
 
 class WishlistListView extends StatelessWidget {
@@ -12,7 +13,7 @@ class WishlistListView extends StatelessWidget {
       description: 'Lorem ipsum eros varius non sit sit mi duis aliquet',
       image: 'assets/home/birthday.jpg',
       isPublic: true,
-      isActive: true,
+      isActive: false,
     ),
     WishlistModel(
       title: 'Birthdays',
@@ -54,10 +55,19 @@ class WishlistListView extends StatelessWidget {
       separatorBuilder: (context, index) => const Gap(10),
 
       itemBuilder: (context, index) {
+        final wishlist = wishlists[index];
+
         return WishlistCard(
-          wishlist: wishlists[index],
+          wishlist: wishlist,
           onTap: () {
-            // Navigate to Wishlist Details
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return WishlistDetailsView(wishlist: wishlist);
+                },
+              ),
+            );
           },
         );
       },
