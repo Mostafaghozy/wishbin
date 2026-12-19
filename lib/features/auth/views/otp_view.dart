@@ -5,6 +5,7 @@ import 'package:wishbin/features/auth/widgets/otp_widget.dart';
 import 'package:wishbin/features/auth/widgets/resend_otp_widget.dart';
 import 'package:wishbin/shared/custom_app_bar.dart';
 import 'package:wishbin/shared/custom_button.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class OtpView extends StatelessWidget {
@@ -20,9 +21,8 @@ class OtpView extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.only(left: 10, right: 10),
         child: Center(
-          child: GestureDetector(
+          child: CustomInkWell(
             onTap: () => FocusScope.of(context).unfocus(),
-            behavior: HitTestBehavior.translucent,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return SingleChildScrollView(

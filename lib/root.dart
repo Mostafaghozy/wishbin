@@ -4,6 +4,7 @@ import 'package:wishbin/core/constants/app_colors.dart';
 import 'package:wishbin/features/friends/views/friends_view.dart';
 import 'package:wishbin/features/home/views/home_view.dart';
 import 'package:wishbin/features/profile/views/profile_view.dart';
+import 'package:wishbin/features/wishlist/views/add_wishlist_view.dart';
 import 'package:wishbin/features/wishlist/views/wishlist_view.dart';
 
 class Root extends StatefulWidget {
@@ -19,29 +20,30 @@ class _RootState extends State<Root> {
   int currentScreen = 0;
   @override
   void initState() {
-    controller = PageController(initialPage: currentScreen);
-    screens = [HomeView(), FriendsView(), WishlistView(), ProfileView()];
     super.initState();
+    controller = PageController(initialPage: currentScreen);
+    screens = [
+      HomeView(
+        onViewAllTap: showWishlist,
+        onAddWishlistTap: showAddWishlist,
+      ),
+      FriendsView(),
+      WishlistView(),
+      ProfileView(),
+    ];
   }
 
-  void showAddBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: AppColors.primary,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      builder: (context) {
-        return const SizedBox(
-          height: 600,
-          child: Center(
-            child: Text(
-              'Add New Item',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-          ),
-        );
-      },
+  void showWishlist() {
+    setState(() {
+      currentScreen = 2;
+    });
+    controller.jumpToPage(currentScreen);
+  }
+
+  void showAddWishlist() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AddWishlistView()),
     );
   }
 
@@ -87,7 +89,7 @@ class _RootState extends State<Root> {
           onTap: (index) {
             // Center Add Button
             if (index == 2) {
-              showAddBottomSheet();
+              showAddWishlist();
               return;
             }
 
