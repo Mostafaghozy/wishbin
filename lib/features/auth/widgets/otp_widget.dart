@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:flutter/services.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
 
@@ -42,8 +43,9 @@ class _OtpWidgetState extends State<OtpWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CustomInkWell(
       onTap: () => focusNode.requestFocus(),
+      borderRadius: BorderRadius.circular(12),
       child: SizedBox(
         height: 52,
         child: Stack(

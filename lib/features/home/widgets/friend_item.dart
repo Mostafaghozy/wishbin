@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
 import 'package:wishbin/features/home/data/models/friend_model.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class FriendItem extends StatelessWidget {
@@ -11,8 +12,9 @@ class FriendItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CustomInkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
       child: SizedBox(
         width: 70,
         child: Column(

@@ -5,6 +5,7 @@ import 'package:wishbin/features/auth/views/reset_password_view.dart';
 import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
 import 'package:wishbin/features/profile/widgets/profile_subpage_scaffold.dart';
 import 'package:wishbin/shared/custom_button.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class ChangePasswordView extends StatelessWidget {
@@ -15,9 +16,8 @@ class ChangePasswordView extends StatelessWidget {
     return ProfileSubpageScaffold(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: GestureDetector(
+        child: CustomInkWell(
           onTap: () => FocusScope.of(context).unfocus(),
-          behavior: HitTestBehavior.translucent,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,

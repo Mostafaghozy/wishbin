@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class WishlistHeader extends StatelessWidget {
@@ -15,8 +16,10 @@ class WishlistHeader extends StatelessWidget {
         children: [
           const CustomText(text: "My Wishlists", size: 16),
 
-          GestureDetector(
+          CustomInkWell(
             onTap: onViewAllTap,
+            borderRadius: BorderRadius.circular(8),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: CustomText(
               text: 'View all',
               size: 12,

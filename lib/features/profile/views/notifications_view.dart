@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../widgets/profile_subpage_scaffold.dart';
+import 'package:gap/gap.dart';
+import 'package:wishbin/features/profile/widgets/notifications_header.dart';
+import 'package:wishbin/features/profile/widgets/notifications_list.dart';
 
 class NotificationsView extends StatefulWidget {
   const NotificationsView({super.key});
@@ -9,34 +11,24 @@ class NotificationsView extends StatefulWidget {
 }
 
 class _NotificationsViewState extends State<NotificationsView> {
-  bool _push = true;
-  bool _wishlist = true;
-  bool _friends = true;
+  bool _hasUnreadNotifications = true;
+
+  void _markAllAsRead() {
+    setState(() => _hasUnreadNotifications = false);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return ProfileSubpageScaffold(
-      child: Card(
-        color: Colors.white,
+    return Scaffold(
+      body: SafeArea(
         child: Column(
           children: [
-            SwitchListTile(
-              title: const Text('Push Notifications'),
-              value: _push,
-              onChanged: (value) => setState(() => _push = value),
+            NotificationsHeader(
+              hasUnreadNotifications: _hasUnreadNotifications,
+              onMarkAllAsRead: _markAllAsRead,
             ),
-            const Divider(height: 1),
-            SwitchListTile(
-              title: const Text('Wishlist Updates'),
-              value: _wishlist,
-              onChanged: (value) => setState(() => _wishlist = value),
-            ),
-            const Divider(height: 1),
-            SwitchListTile(
-              title: const Text('Friends Activity'),
-              value: _friends,
-              onChanged: (value) => setState(() => _friends = value),
-            ),
+            const Gap(14),
+            const Expanded(child: NotificationsList()),
           ],
         ),
       ),

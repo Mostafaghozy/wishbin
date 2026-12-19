@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/features/home/data/models/friends_wishlist_model.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class FriendsWishlistCard extends StatelessWidget {
@@ -11,8 +12,9 @@ class FriendsWishlistCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return CustomInkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         width: 155,
         height: 140,

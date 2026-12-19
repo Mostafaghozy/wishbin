@@ -10,28 +10,25 @@ class WishlistDetailsInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(child: CustomText(text: wishlist.title, size: 20)),
-              IconButton(
-                onPressed: onEdit,
-                icon: const Icon(Icons.edit_outlined, size: 20),
-              ),
-            ],
-          ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: CustomText(text: wishlist.title, size: 20)),
+            IconButton(
+              onPressed: onEdit,
+              icon: const Icon(Icons.edit_outlined, size: 20),
+            ),
+          ],
+        ),
 
-          CustomText(
-            text: wishlist.description,
-            size: 14,
-            color: Colors.grey.shade600,
-          ),
-        ],
-      ),
+        CustomText(
+          text: wishlist.description,
+          size: 14,
+          color: Colors.grey.shade600,
+        ),
+      ],
     );
   }
 }

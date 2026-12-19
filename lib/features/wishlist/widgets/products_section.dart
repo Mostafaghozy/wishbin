@@ -30,10 +30,7 @@ class ProductsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 15),
-          child: CustomText(text: 'Products', size: 16),
-        ),
+        CustomText(text: 'Products', size: 16),
 
         const Gap(10),
 
@@ -41,7 +38,7 @@ class ProductsSection extends StatelessWidget {
           height: 220,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 15),
+
             physics: const BouncingScrollPhysics(),
             itemCount: products.length,
             separatorBuilder: (context, index) => const Gap(10),

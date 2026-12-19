@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:wishbin/features/profile/views/notifications_view.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
@@ -53,11 +55,18 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
 
       // Notification Icon
       actions: [
-        IconButton(
-          onPressed: () {
-            // Navigate to notifications
+        CustomInkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const NotificationsView(),
+              ),
+            );
           },
-          icon: const Icon(
+          borderRadius: BorderRadius.circular(24),
+          padding: const EdgeInsets.all(8),
+          child: const Icon(
             Icons.notifications_none_outlined,
             size: 30,
             color: Color(0xff252525),

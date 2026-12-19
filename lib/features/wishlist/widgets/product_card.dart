@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/features/wishlist/data/models/product_model.dart';
 import 'package:wishbin/shared/custom_text.dart';
@@ -50,12 +51,13 @@ class _ProductCardState extends State<ProductCard> {
                 Positioned(
                   top: 10,
                   right: 10,
-                  child: GestureDetector(
+                  child: CustomInkWell(
                     onTap: () {
                       setState(() {
                         isFavorite = !isFavorite;
                       });
                     },
+                    borderRadius: BorderRadius.circular(20),
                     child: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_border,
                       color: Colors.white,

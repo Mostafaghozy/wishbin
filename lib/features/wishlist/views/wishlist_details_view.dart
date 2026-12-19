@@ -32,41 +32,48 @@ class WishlistDetailsView extends StatelessWidget {
                 // Edit wishlist image
               },
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+              const Gap(10),
 
-            const Gap(10),
+              // Wishlist Information
+              WishlistDetailsInfo(
+                wishlist: wishlist,
+                onEdit: () {
+                  // Edit wishlist information
+                },
+              ),
 
-            // Wishlist Information
-            WishlistDetailsInfo(
-              wishlist: wishlist,
-              onEdit: () {
-                // Edit wishlist information
-              },
+              const Gap(20),
+
+              // Accessibility
+              WishlistPrivacyCard(
+                isPublic: wishlist.isPublic,
+                onChanged: (value) {
+                  // Update wishlist privacy
+                },
+              ),
+
+              const Gap(20),
+              const ProductsSection(),
+              const Gap(20),
+              AddProductSection(
+                onAddProduct: (link) {
+                  debugPrint('Product Link: $link');
+
+                  // Later:
+                  // Validate URL
+                  // Call AddProductUseCase
+                  // Update products list
+                },
+              ),
+              const Gap(50),
+                ],
+              ),
             ),
-
-            const Gap(20),
-
-            // Accessibility
-            WishlistPrivacyCard(
-              isPublic: wishlist.isPublic,
-              onChanged: (value) {
-                // Update wishlist privacy
-              },
-            ),
-
-            const Gap(20),
-            const ProductsSection(),
-            const Gap(20),
-            AddProductSection(
-              onAddProduct: (link) {
-                debugPrint('Product Link: $link');
-
-                // Later:
-                // Validate URL
-                // Call AddProductUseCase
-                // Update products list
-              },
-            ),
-            const Gap(50),
           ],
         ),
       ),

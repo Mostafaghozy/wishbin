@@ -16,6 +16,11 @@ class CustomFormFiled extends StatefulWidget {
     this.fillColor = Colors.white,
     this.textColor = Colors.black,
     this.suffixIcon,
+    this.validator,
+    this.minLines,
+    this.maxLines,
+    this.height = 48,
+    this.padding,
   });
 
   final String hintText;
@@ -29,6 +34,11 @@ class CustomFormFiled extends StatefulWidget {
   final Color fillColor;
   final Color textColor;
   final Widget? suffixIcon;
+  final FormFieldValidator<String>? validator;
+  final int? minLines;
+  final int? maxLines;
+  final double height;
+  final EdgeInsetsGeometry? padding;
 
   @override
   State<CustomFormFiled> createState() => _CustomFormFiledState();
@@ -52,7 +62,7 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 48,
+      height: widget.height,
       width: widget.width ?? double.infinity,
       child: TextFormField(
         controller: widget.controller,
@@ -60,6 +70,9 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
         readOnly: widget.readOnly,
         keyboardType: widget.keyboardType,
         textInputAction: widget.textInputAction,
+        validator: widget.validator,
+        minLines: widget.minLines,
+        maxLines: widget.maxLines,
         cursorHeight: 18,
         cursorWidth: 1,
         cursorColor: Colors.black,
@@ -83,10 +96,9 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
           ),
           filled: true,
           fillColor: widget.fillColor,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 0,
-          ),
+          contentPadding:
+              widget.padding ??
+              const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
 
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

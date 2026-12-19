@@ -5,6 +5,7 @@ import 'package:wishbin/features/auth/views/login_view.dart';
 import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
 import 'package:wishbin/shared/custom_app_bar.dart';
 import 'package:wishbin/shared/custom_button.dart';
+import 'package:wishbin/shared/custom_ink_well.dart';
 import 'package:wishbin/shared/custom_text.dart';
 
 class SignUpView extends StatelessWidget {
@@ -26,9 +27,8 @@ class SignUpView extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints:
                       BoxConstraints(minHeight: constraints.maxHeight),
-                  child: GestureDetector(
+                  child: CustomInkWell(
                     onTap: () => FocusScope.of(context).unfocus(),
-                    behavior: HitTestBehavior.translucent,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [

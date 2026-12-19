@@ -29,71 +29,64 @@ class _WishlistPrivacyCardState extends State<WishlistPrivacyCard> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const CustomText(text: 'Accessibility', size: 13),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const CustomText(text: 'Accessibility', size: 13),
 
-          const Gap(10),
+        const Gap(10),
 
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.lock_person,
-                  color: Color(0xff858C5D),
-                  size: 23,
-                ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.lock_person, color: Color(0xff858C5D), size: 23),
 
-                const Gap(14),
+              const Gap(14),
 
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const CustomText(text: 'Privacy', size: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const CustomText(text: 'Privacy', size: 13),
 
-                      CustomText(
-                        text: selectedPrivacy,
-                        size: 11,
-                        color: Colors.grey,
-                      ),
-                    ],
-                  ),
-                ),
-
-                PopupMenuButton<String>(
-                  icon: const Icon(Icons.keyboard_arrow_down, size: 22),
-                  onSelected: (value) {
-                    setState(() {
-                      selectedPrivacy = value;
-                    });
-
-                    widget.onChanged?.call(value);
-                  },
-                  itemBuilder: (context) => const [
-                    PopupMenuItem(
-                      value: 'Anyone with the link can see and shop',
-                      child: Text('Public'),
-                    ),
-                    PopupMenuItem(
-                      value: 'Friends only',
-                      child: Text('Friends only'),
+                    CustomText(
+                      text: selectedPrivacy,
+                      size: 11,
+                      color: Colors.grey,
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.keyboard_arrow_down, size: 22),
+                onSelected: (value) {
+                  setState(() {
+                    selectedPrivacy = value;
+                  });
+
+                  widget.onChanged?.call(value);
+                },
+                itemBuilder: (context) => const [
+                  PopupMenuItem(
+                    value: 'Anyone with the link can see and shop',
+                    child: Text('Public'),
+                  ),
+                  PopupMenuItem(
+                    value: 'Friends only',
+                    child: Text('Friends only'),
+                  ),
+                ],
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
