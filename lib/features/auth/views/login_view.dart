@@ -21,8 +21,7 @@ class LoginView extends StatelessWidget {
             builder: (context, constraints) {
               return SingleChildScrollView(
                 child: ConstrainedBox(
-                  constraints:
-                      BoxConstraints(minHeight: constraints.maxHeight),
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: CustomInkWell(
                     onTap: () => FocusScope.of(context).unfocus(),
                     child: Column(
