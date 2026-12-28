@@ -72,7 +72,7 @@ class _CustomFormFiledState extends State<CustomFormFiled> {
         textInputAction: widget.textInputAction,
         validator: widget.validator,
         minLines: widget.minLines,
-        maxLines: widget.maxLines,
+        maxLines: widget.isPassword ? 1 : widget.maxLines,
         cursorHeight: 18,
         cursorWidth: 1,
         cursorColor: Colors.black,
