@@ -1,26 +1,34 @@
 import 'package:dio/dio.dart';
-import 'package:wishbin/core/utils/pref_helpers.dart';
+
+import '../constants/api_constants.dart';
+import '../storage/token_storage.dart';
+import 'api_interceptors.dart';
 
 class DioClient {
-  final Dio _dio = Dio(
-    BaseOptions(
-      baseUrl: "https://kickly-production.up.railway.app",
-      headers: {"Content-Type": "application/json"},
-    ),
-  );
+  late final Dio dio;
 
-  DioClient() {
-    _dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) async {
-          final token = await PrefHelpers.getToken();
-          if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = "Bearer $token";
-          }
-          return handler.next(options);
+  DioClient(TokenStorage tokenStorage) {
+    dio = Dio(
+      BaseOptions(
+        baseUrl: ApiConstants.baseUrl,
+        connectTimeout: ApiConstants.connectionTimeout,
+        receiveTimeout: ApiConstants.receiveTimeout,
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
         },
       ),
     );
+
+    dio.interceptors.add(ApiInterceptors(tokenStorage));
+
+    // لا تسجل Request أو Response Body لأنها قد تحتوي على Password أو Tokens.
+    dio.interceptors.add(
+      LogInterceptor(
+        requestHeader: false,
+        requestBody: false,
+        responseBody: false,
+      ),
+    );
   }
-  Dio get dio => _dio;
 }

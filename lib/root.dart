@@ -8,7 +8,10 @@ import 'package:wishbin/features/wishlist/views/add_wishlist_view.dart';
 import 'package:wishbin/features/wishlist/views/wishlist_view.dart';
 
 class Root extends StatefulWidget {
-  const Root({super.key});
+  const Root({super.key, this.initialUsername, this.initialEmail});
+
+  final String? initialUsername;
+  final String? initialEmail;
 
   @override
   State<Root> createState() => _RootState();
@@ -29,7 +32,10 @@ class _RootState extends State<Root> {
       ),
       FriendsView(),
       WishlistView(),
-      ProfileView(),
+      ProfileView(
+        initialUsername: widget.initialUsername,
+        initialEmail: widget.initialEmail,
+      ),
     ];
   }
 

@@ -6,15 +6,29 @@ import 'package:wishbin/shared/custom_text.dart';
 import '../widgets/profile_subpage_scaffold.dart';
 
 class EditProfileView extends StatefulWidget {
-  const EditProfileView({super.key});
+  const EditProfileView({
+    super.key,
+    required this.username,
+    required this.email,
+  });
+
+  final String username;
+  final String email;
 
   @override
   State<EditProfileView> createState() => _EditProfileViewState();
 }
 
 class _EditProfileViewState extends State<EditProfileView> {
-  final _usernameController = TextEditingController(text: 'Abdosfwt22');
-  final _emailController = TextEditingController(text: 'abdosfwt6@gmail.com');
+  late final TextEditingController _usernameController;
+  late final TextEditingController _emailController;
+
+  @override
+  void initState() {
+    super.initState();
+    _usernameController = TextEditingController(text: widget.username);
+    _emailController = TextEditingController(text: widget.email);
+  }
 
   @override
   void dispose() {

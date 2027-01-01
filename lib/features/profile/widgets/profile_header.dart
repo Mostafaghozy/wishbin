@@ -8,12 +8,12 @@ class ProfileHeader extends StatelessWidget {
     super.key,
     required this.name,
     required this.email,
-    required this.onTap,
+    this.onTap,
   });
 
   final String name;
   final String email;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,8 @@ class ProfileHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: Colors.black54),
+              if (onTap != null)
+                const Icon(Icons.chevron_right, color: Colors.black54),
             ],
           ),
         ),
