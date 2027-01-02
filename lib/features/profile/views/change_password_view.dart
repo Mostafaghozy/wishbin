@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
 import 'package:wishbin/features/auth/views/reset_password_view.dart';
-import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
+import 'package:wishbin/shared/custom_form_filed.dart';
 import 'package:wishbin/features/profile/widgets/profile_subpage_scaffold.dart';
 import 'package:wishbin/shared/custom_button.dart';
 import 'package:wishbin/shared/custom_ink_well.dart';

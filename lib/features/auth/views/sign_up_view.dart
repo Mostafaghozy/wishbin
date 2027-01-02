@@ -7,7 +7,7 @@ import 'package:wishbin/core/constants/service_locator.dart';
 import 'package:wishbin/core/network/api_exception.dart';
 
 import 'package:wishbin/features/auth/views/login_view.dart';
-import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
+import 'package:wishbin/shared/custom_form_filed.dart';
 import 'package:wishbin/features/auth/data/models/register_request_model.dart';
 import 'package:wishbin/root.dart';
 

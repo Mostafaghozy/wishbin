@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:wishbin/core/constants/app_colors.dart';
-import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
+import 'package:wishbin/shared/custom_form_filed.dart';
 import 'package:wishbin/shared/custom_app_bar.dart';
 import 'package:wishbin/shared/custom_button.dart';
 import 'package:wishbin/shared/custom_text.dart';
@@ -23,8 +23,7 @@ class ChosePassword extends StatelessWidget {
             builder: (context, constraints) {
               return SingleChildScrollView(
                 child: ConstrainedBox(
-                  constraints:
-                      BoxConstraints(minHeight: constraints.maxHeight),
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [

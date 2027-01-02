@@ -5,7 +5,7 @@ import 'package:wishbin/core/constants/service_locator.dart';
 import 'package:wishbin/core/network/api_exception.dart';
 import 'package:wishbin/features/auth/data/models/login_request_model.dart';
 import 'package:wishbin/features/auth/views/sign_up_view.dart';
-import 'package:wishbin/features/auth/widgets/custom_form_filed.dart';
+import 'package:wishbin/shared/custom_form_filed.dart';
 import 'package:wishbin/features/auth/widgets/remember_me_row.dart';
 import 'package:wishbin/root.dart';
 import 'package:wishbin/shared/custom_button.dart';
@@ -56,7 +56,8 @@ class _LoginViewState extends State<LoginView> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => Root(initialEmail: _emailController.text.trim()),
+          builder: (context) =>
+              Root(initialEmail: _emailController.text.trim()),
         ),
       );
     } on ApiExceptions catch (e) {
